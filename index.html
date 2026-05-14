@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaergyStore | Digital Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-gamepad"></i>
+        <div class="brand-text"><span class="logo-da">Da</span><span class="half-color-e">e</span><span class="logo-ergy">rgy</span> <span class="logo-store">STORE</span></div>
+      </div>
+      
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Buscar juegos...">
+        <button id="searchBtn"><i class="fa-solid fa-search"></i></button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" data-target="home">Inicio</a>
+        <a href="#" class="nav-link" data-target="catalog">Catálogo</a>
+        
+        <div class="user-actions">
+          <button id="themeToggle" class="icon-btn" title="Cambiar Tema">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button id="cartBtn" class="icon-btn" title="Carrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge" id="cartBadge">0</span>
+          </button>
+          <div class="auth-section" id="authSection">
+            <!-- Dinámico: Login o Perfil -->
+            <button id="loginBtn" class="btn btn-outline">Ingresar</button>
+          </div>
+        </div>
+      </nav>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- App Views Container -->
+  <main id="app">
+    <!-- Vista Inicio / Home -->
+    <section id="view-home" class="view active">
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="container hero-content">
+          <span class="hero-badge" id="heroBadge">¡Lanzamiento Destacado!</span>
+          <h1 id="heroTitle">CYBER<span class="text-glow">STRIKE</span> 2077</h1>
+          <p id="heroDesc">El futuro es ahora. Experimenta el juego de rol más inmersivo con gráficos de nueva generación y una historia que te atrapará de principio a fin.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="heroBuyBtn" onclick="heroAddToCart()"><i class="fa-solid fa-bolt"></i> <span id="heroBuyLabel">Comprar Ahora - $59.99</span></button>
+            <button class="btn btn-outline btn-lg" id="heroTrailerBtn" onclick="openHeroTrailer()"><i class="fa-solid fa-play-circle"></i> Ver Trailer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ofertas Especiales -->
+      <div class="container section">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-fire text-accent"></i> Ofertas por Tiempo Limitado</h2>
+          <a href="#" class="view-all" data-target="catalog">Ver todas</a>
+        </div>
+        <div class="games-grid" id="offersGrid">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- Destacados / Top -->
+      <div class="container section">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-trophy text-primary"></i> Títulos Destacados</h2>
+        </div>
+        <div class="games-grid" id="topGrid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista Catálogo Completo -->
+    <section id="view-catalog" class="view">
+      <div class="container section">
+        <h2 class="view-title">Catálogo Completo</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="Acción">Acción</button>
+          <button class="filter-btn" data-filter="Aventura">Aventura</button>
+          <button class="filter-btn" data-filter="RPG">RPG</button>
+          <button class="filter-btn" data-filter="Deportes">Deportes</button>
+        </div>
+        <div class="games-grid" id="catalogGrid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista Perfil de Usuario -->
+    <section id="view-profile" class="view">
+      <div class="container section">
+        <h2 class="view-title">Mi Perfil</h2>
+        <div class="profile-container">
+          <div class="profile-card card glass">
+            <div class="profile-header">
+              <img src="https://ui-avatars.com/api/?name=User&background=00d2ff&color=fff" alt="User" id="profileAvatar">
+              <div class="profile-info">
+                <h3 id="profileName">Usuario</h3>
+                <p id="profileEmail">usuario@correo.com</p>
+                <div class="profile-actions-top">
+                  <button class="btn btn-outline btn-sm" id="editProfileBtn"><i class="fa-solid fa-pen"></i> Editar Perfil</button>
+                  <button class="btn btn-danger btn-sm" id="logoutBtn"><i class="fa-solid fa-sign-out-alt"></i> Salir</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Formulario Editar Perfil (Oculto por defecto) -->
+            <form id="editProfileForm" class="hidden edit-form">
+              <h4>Editar Datos Personales</h4>
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="editNameInput">
+              </div>
+              <div class="form-group">
+                <label>Correo</label>
+                <input type="email" id="editEmailInput">
+              </div>
+              <div class="form-group">
+                <label><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp</label>
+                <input type="tel" id="editWhatsappInput" placeholder="Ej: +591 70000000">
+              </div>
+              <div class="form-group">
+                <label>Nueva Contraseña (Opcional)</label>
+                <input type="password" id="editPasswordInput">
+              </div>
+              <div class="form-group">
+                <label>URL Foto de Perfil</label>
+                <input type="text" id="editAvatarInput" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label>O Subir Imagen Local</label>
+                <input type="file" id="editAvatarFile" accept="image/*" style="padding: 0.5rem; background: var(--bg-secondary); color: var(--text-main);">
+                <div id="avatarPreviewContainer" class="hidden mt-3" style="text-align: center;">
+                  <img id="avatarPreview" src="" alt="Preview" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                <button type="button" class="btn btn-outline" id="cancelEditProfile">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-history">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial de Compras</h3>
+            <div class="history-list glass" id="purchaseHistory">
+              <!-- Renderizado dinámico -->
+              <p class="empty-msg">Aún no has realizado compras.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista Admin Panel -->
+    <section id="view-admin" class="view">
+      <div class="container section">
+        <h2 class="view-title"><i class="fa-solid fa-lock"></i> Panel de Administración</h2>
+
+        <!-- Admin Tabs Navigation -->
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-admin-tab="games"><i class="fa-solid fa-gamepad"></i> Juegos</button>
+          <button class="admin-tab-btn" data-admin-tab="today"><i class="fa-solid fa-calendar-day"></i> Ventas de Hoy</button>
+          <button class="admin-tab-btn" data-admin-tab="history"><i class="fa-solid fa-clock-rotate-left"></i> Historial</button>
+          <button class="admin-tab-btn" data-admin-tab="payments"><i class="fa-solid fa-credit-card"></i> Config. Pagos</button>
+          <button class="admin-tab-btn" data-admin-tab="users"><i class="fa-solid fa-users"></i> Usuarios</button>
+          <button class="admin-tab-btn" data-admin-tab="featured"><i class="fa-solid fa-star"></i> Destacado</button>
+        </div>
+
+        <!-- Tab: Juegos -->
+        <div class="admin-tab-content active" id="admin-tab-games">
+          <div class="admin-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Gestión de Juegos</h3>
+            <button class="btn btn-primary" id="addNewGameBtn"><i class="fa-solid fa-plus"></i> Agregar Juego</button>
+          </div>
+          <div class="admin-table-container glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Portada</th>
+                  <th>Nombre</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminGamesTable">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Ventas de Hoy -->
+        <div class="admin-tab-content" id="admin-tab-today">
+          <div class="orders-today-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Ventas de Hoy</h3>
+            <span class="date-badge" id="todayDateBadge"></span>
+          </div>
+          <div class="admin-table-container glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Cliente</th>
+                  <th>Juegos</th>
+                  <th>Total</th>
+                  <th>Método</th>
+                  <th>Hora</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTodayTable">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Historial de Ventas -->
+        <div class="admin-tab-content" id="admin-tab-history">
+          <div class="orders-today-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Historial de Ventas</h3>
+            <span class="text-muted" style="font-size:0.9rem">Todos los pedidos registrados</span>
+          </div>
+          <div class="admin-table-container glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Cliente</th>
+                  <th>Juegos</th>
+                  <th>Total</th>
+                  <th>Método</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersHistoryTable">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Configuración de Pagos -->
+        <div class="admin-tab-content" id="admin-tab-payments">
+          <div class="orders-today-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Configuración de Métodos de Pago</h3>
+          </div>
+          <div class="payment-config-grid">
+            <div class="payment-config-card">
+              <h4><i class="fa-solid fa-qrcode"></i> Imagen QR</h4>
+              <div class="qr-preview" id="adminQrPreview">
+                <p class="text-muted" style="font-size:0.85rem">No hay imagen QR cargada</p>
+              </div>
+              <div class="form-group mt-3">
+                <label>Subir nueva imagen QR</label>
+                <input type="file" id="adminQrFile" accept="image/*" style="padding:0.5rem;background:var(--bg-secondary);color:var(--text-main);">
+              </div>
+            </div>
+            <div class="payment-config-card">
+              <h4><i class="fa-solid fa-building-columns"></i> Cuenta Bancaria</h4>
+              <div class="form-group">
+                <label>Número de Cuenta</label>
+                <input type="text" id="adminBankAccount" placeholder="Ej: 1234 5678 9012 3456">
+              </div>
+              <div class="form-group">
+                <label>Nombre del Titular</label>
+                <input type="text" id="adminBankHolder" placeholder="Nombre completo">
+              </div>
+              <div class="form-group">
+                <label>Banco</label>
+                <input type="text" id="adminBankName" placeholder="Ej: Banco Nacional">
+              </div>
+              <div class="form-group">
+                <label>Instrucciones adicionales (opcional)</label>
+                <textarea id="adminPaymentInstructions" rows="3" placeholder="Ej: Incluir tu nombre en el concepto..."></textarea>
+              </div>
+              <button class="btn btn-primary full-width" id="savePaymentConfigBtn"><i class="fa-solid fa-save"></i> Guardar Configuración</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+        <!-- Tab: Usuarios Registrados -->
+        <div class="admin-tab-content" id="admin-tab-users">
+          <div class="admin-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Usuarios Registrados</h3>
+            <span class="text-muted" style="font-size:0.9rem">Solo tú (admin) puedes ver esto</span>
+          </div>
+          <div class="admin-table-container glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Avatar</th>
+                  <th>Nombre</th>
+                  <th>Correo</th>
+                  <th>WhatsApp</th>
+                  <th>Rol</th>
+                  <th>Registro</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTable">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Lanzamiento Destacado -->
+        <div class="admin-tab-content" id="admin-tab-featured">
+          <div class="orders-today-header">
+            <h3 style="font-size:1.2rem;color:var(--text-main)">Editar Lanzamiento Destacado</h3>
+            <span class="text-muted" style="font-size:0.9rem">Los cambios se reflejan en el banner principal al guardar</span>
+          </div>
+          <div class="payment-config-grid">
+            <div class="payment-config-card">
+              <h4><i class="fa-solid fa-star"></i> Información del Banner</h4>
+              <div class="form-group">
+                <label>Badge / Etiqueta (ej: ¡Lanzamiento Destacado!)</label>
+                <input type="text" id="featuredBadge" placeholder="¡Lanzamiento Destacado!">
+              </div>
+              <div class="form-group">
+                <label>Título del Juego</label>
+                <input type="text" id="featuredTitle" placeholder="CYBER STRIKE 2077">
+              </div>
+              <div class="form-group">
+                <label>Descripción</label>
+                <textarea id="featuredDesc" rows="4" placeholder="Descripción del juego destacado..."></textarea>
+              </div>
+            </div>
+            <div class="payment-config-card">
+              <h4><i class="fa-solid fa-link"></i> Configuración de Botones</h4>
+              <div class="form-group">
+                <label><i class="fa-brands fa-youtube" style="color:#ff0000"></i> URL del Trailer en YouTube</label>
+                <input type="url" id="featuredTrailerUrl" placeholder="https://www.youtube.com/watch?v=...">
+              </div>
+              <div class="form-group">
+                <label><i class="fa-solid fa-gamepad"></i> ID del Juego Asociado (para botón Comprar)</label>
+                <input type="text" id="featuredGameId" placeholder="Ej: 000001" maxlength="6" pattern="[0-9]{6}" inputmode="numeric">
+                <small class="text-muted" style="display:block;margin-top:0.4rem">Ingresa el ID numérico de 6 dígitos del juego. El botón &ldquo;Comprar Ahora&rdquo; añadirá ese juego al carrito.</small>
+                <div id="featuredGameIdFeedback" style="display:none;margin-top:0.4rem;font-size:0.85rem;"></div>
+              </div>
+              <div class="form-group">
+                <label>Etiqueta del botón Comprar (ej: Comprar Ahora - $59.99)</label>
+                <input type="text" id="featuredBuyLabel" placeholder="Comprar Ahora - $59.99">
+              </div>
+              <button class="btn btn-primary full-width" id="saveFeaturedBtn"><i class="fa-solid fa-save"></i> Guardar Cambios en el Banner</button>
+            </div>
+          </div>
+        </div>
+
+    </section>
+  </main>
+
+  <!-- Modales -->
+  
+  <!-- Modal Detalle del Juego -->
+  <div class="modal-overlay" id="gameModal">
+    <div class="modal glass game-detail-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="game-detail-content" id="gameDetailContent">
+        <!-- Render dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Auth (Login/Register) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal glass auth-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Ingresar</button>
+        <button class="auth-tab" data-tab="register">Registrarse</button>
+      </div>
+      
+      <form id="loginForm" class="auth-form active">
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Correo Electrónico</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Contraseña</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="loginPassword" required>
+            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('loginPassword', this)" title="Mostrar/Ocultar contraseña">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="admin-hint text-muted" style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 8px; margin-bottom: 1rem;">
+          <strong><i class="fa-solid fa-key"></i> Acceso Admin de Prueba:</strong><br>
+          Correo: <code>admin@daergy.com</code><br>
+          Contraseña: <code>admin123</code>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Iniciar Sesión</button>
+      </form>
+      
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Nombre</label>
+          <input type="text" id="regName" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Correo Electrónico</label>
+          <input type="email" id="regEmail" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp (Obligatorio)</label>
+          <input type="tel" id="regWhatsapp" required placeholder="Ej: +591 70000000">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Contraseña</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="regPassword" required>
+            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('regPassword', this)" title="Mostrar/Ocultar contraseña">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Crear Cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Admin Crear/Editar Juego -->
+  <div class="modal-overlay" id="adminGameModal">
+    <div class="modal glass admin-form-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="adminFormTitle">Agregar Nuevo Juego</h3>
+      <form id="adminGameForm">
+        <input type="hidden" id="editGameId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre del Juego</label>
+            <input type="text" id="inputGameName" required>
+          </div>
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="inputGameCategory" required>
+              <option value="Acción">Acción</option>
+              <option value="Aventura">Aventura</option>
+              <option value="RPG">RPG</option>
+              <option value="Deportes">Deportes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Precio ($)</label>
+            <input type="number" step="0.01" id="inputGamePrice" required>
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" id="inputGameStock" required>
+          </div>
+          <div class="form-group">
+            <label>Estado (Etiqueta)</label>
+            <select id="inputGameState">
+              <option value="NORMAL">Normal</option>
+              <option value="TOP">TOP</option>
+              <option value="OFERTA">OFERTA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tiempo de oferta (En horas, opcional)</label>
+            <input type="number" id="inputGameOfferTime" placeholder="Ej: 48">
+          </div>
+          <div class="form-group full-width">
+            <label>URL de la Portada</label>
+            <input type="url" id="inputGameImage" placeholder="https://...">
+          </div>
+          <div class="form-group full-width">
+            <label>O Subir Imagen Local desde PC <small style="color:var(--text-muted)">(JPG/PNG — tiene prioridad sobre URL)</small></label>
+            <input type="file" id="inputGameImageFile" accept="image/jpeg,image/png,image/webp" style="padding:0.5rem;background:var(--bg-secondary);color:var(--text-main);">
+            <div id="gameImgPreviewContainer" class="hidden mt-3" style="text-align:center;">
+              <img id="gameImgPreview" src="" alt="Preview" style="max-width:150px;border-radius:8px;border:2px solid var(--primary);">
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>Descripción</label>
+            <textarea id="inputGameDesc" rows="4" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width mt-3">Guardar Juego</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Carrito -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal glass cart-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-cart-shopping"></i> Mi Carrito</h3>
+      <div id="cartItemsList" class="cart-items-list">
+        <!-- Dinámico -->
+      </div>
+      <div id="cartTotalBox" class="cart-total">
+        <span>Total:</span>
+        <span class="total-price" id="cartTotalAmount">$0.00</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-outline" id="keepShoppingBtn" style="flex:1"><i class="fa-solid fa-arrow-left"></i> Seguir Comprando</button>
+        <button class="btn btn-primary" id="checkoutBtn" style="flex:1"><i class="fa-solid fa-bolt"></i> Comprar Ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pago -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal glass payment-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-credit-card"></i> Completar Compra</h3>
+      
+      <!-- Resumen del pedido -->
+      <div id="paymentSummaryBox" class="payment-summary">
+        <!-- Dinámico -->
+      </div>
+      
+      <!-- Elegir método -->
+      <p class="payment-methods-label"><i class="fa-solid fa-wallet"></i> Elige tu método de pago:</p>
+      <div class="payment-methods-btns">
+        <button class="payment-method-btn" id="payQrBtn" onclick="selectPaymentMethod('qr')">
+          <i class="fa-solid fa-qrcode"></i>
+          QR
+        </button>
+        <button class="payment-method-btn" id="payBankBtn" onclick="selectPaymentMethod('bank')">
+          <i class="fa-solid fa-building-columns"></i>
+          Transferencia
+        </button>
+      </div>
+      
+      <!-- Info de pago (dinámica) -->
+      <div id="paymentInfoBox" class="payment-info-box hidden">
+        <!-- Dinámico según método -->
+      </div>
+      
+      <!-- Subir comprobante -->
+      <div class="voucher-upload-section" id="voucherSection" style="display:none">
+        <label><i class="fa-solid fa-upload"></i> Subir Comprobante de Pago (JPG/PNG)</label>
+        <input type="file" id="voucherFileInput" accept="image/jpeg,image/png" style="padding:0.5rem;background:var(--bg-secondary);color:var(--text-main);">
+        <div id="voucherPreview" class="voucher-preview hidden"></div>
+      </div>
+      
+      <!-- Confirmar -->
+      <button class="btn btn-primary full-width mt-3" id="confirmOrderBtn" disabled>
+        <i class="fa-solid fa-paper-plane"></i> Confirmar Pedido
+      </button>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem">
+        Tu pedido quedará en revisión hasta que el admin confirme el pago.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Pedido (Admin) -->
+  <div class="modal-overlay" id="orderDetailModal">
+    <div class="modal glass order-detail-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="orderDetailContent">
+        <!-- Dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Admin: Detalle de Usuario -->
+  <div class="modal-overlay" id="adminUserDetailModal">
+    <div class="modal glass admin-user-modal">
+      <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="adminUserDetailContent">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fa-solid fa-gamepad"></i> 
+          <div class="brand-text"><span class="logo-da">Da</span><span class="half-color-e">e</span><span class="logo-ergy">rgy</span> <span class="logo-store">STORE</span></div>
+        </div>
+        <p>Tu destino número uno para juegos digitales premium. Descarga, juega y vive la experiencia.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Soporte</a></li>
+          <li><a href="#">Reembolsos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DaergyStore. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="https://wa.me/qr/CKBITO2NYITDD1" target="_blank" class="whatsapp-btn" title="Contáctanos a través de WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Cargar scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
